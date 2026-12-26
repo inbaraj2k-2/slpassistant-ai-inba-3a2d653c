@@ -22,6 +22,7 @@ export type Database = {
           query: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chosen_vocab_id?: string | null
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           voice_pitch: number
           voice_rate: number
         }
+        ComputedFields: never
         Insert: {
           high_contrast?: boolean
           large_targets?: boolean
@@ -95,6 +97,7 @@ export type Database = {
           use_count: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -141,6 +144,7 @@ export type Database = {
           name: string
           source_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disorder_id: string
@@ -187,6 +191,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           additional_notes?: string | null
           age?: string | null
@@ -242,6 +247,7 @@ export type Database = {
           secondary_source: string | null
           verification_status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disorder_id?: string | null
@@ -288,6 +294,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -332,6 +339,7 @@ export type Database = {
           symptoms: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -372,6 +380,7 @@ export type Database = {
           name: string
           source_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disorder_id: string
@@ -410,6 +419,7 @@ export type Database = {
           provider: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           avatar_url?: string | null
@@ -446,6 +456,7 @@ export type Database = {
           id: string
           source_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disorder_id: string
@@ -481,6 +492,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
