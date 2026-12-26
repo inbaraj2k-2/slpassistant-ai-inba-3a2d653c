@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798271714846,
+      "tag": "0000_bind_community_shares_to_file_owner",
+      "breakpoints": true
+    }
+  ]
+}
