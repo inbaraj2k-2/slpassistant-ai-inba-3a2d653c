@@ -27,10 +27,12 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSavedReportsRouteImport } from './routes/_authenticated/saved-reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as ApiAnalyzeRouteImport } from './routes/api/analyze'
+import { Route as ApiAacGenerateImageRouteImport } from './routes/api/aac-generate-image'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedCaseIdRouteImport } from './routes/_authenticated/case.$id'
 import { Route as AuthenticatedClinicalToolsIndexRouteImport } from './routes/_authenticated/clinical-tools.index'
+import { Route as AuthenticatedClinicalToolsAacRouteImport } from './routes/_authenticated/clinical-tools.aac'
 import { Route as AuthenticatedClinicalToolsVoiceAnalysisRouteImport } from './routes/_authenticated/clinical-tools.voice-analysis'
 import { Route as AuthenticatedLegalAccountDeletionRouteImport } from './routes/_authenticated/legal.account-deletion'
 import { Route as AuthenticatedLegalDisclaimerRouteImport } from './routes/_authenticated/legal.disclaimer'
@@ -139,6 +141,11 @@ const ApiAnalyzeRoute = ApiAnalyzeRouteImport.update({
   path: '/api/analyze',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAacGenerateImageRoute = ApiAacGenerateImageRouteImport.update({
+  id: '/api/aac-generate-image',
+  path: '/api/aac-generate-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -165,6 +172,12 @@ const AuthenticatedClinicalToolsVoiceAnalysisRoute =
   AuthenticatedClinicalToolsVoiceAnalysisRouteImport.update({
     id: '/clinical-tools/voice-analysis',
     path: '/clinical-tools/voice-analysis',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedClinicalToolsAacRoute =
+  AuthenticatedClinicalToolsAacRouteImport.update({
+    id: '/clinical-tools/aac',
+    path: '/clinical-tools/aac',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedLegalAccountDeletionRoute =
@@ -267,10 +280,12 @@ export interface FileRoutesByFullPath {
   '/saved-reports': typeof AuthenticatedSavedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/analyze': typeof ApiAnalyzeRoute
+  '/api/aac-generate-image': typeof ApiAacGenerateImageRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/case/$id': typeof AuthenticatedCaseIdRouteWithChildren
   '/clinical-tools/voice-analysis': typeof AuthenticatedClinicalToolsVoiceAnalysisRoute
+  '/clinical-tools/aac': typeof AuthenticatedClinicalToolsAacRoute
   '/legal/account-deletion': typeof AuthenticatedLegalAccountDeletionRoute
   '/legal/disclaimer': typeof AuthenticatedLegalDisclaimerRoute
   '/legal/privacy': typeof AuthenticatedLegalPrivacyRoute
@@ -304,10 +319,12 @@ export interface FileRoutesByTo {
   '/saved-reports': typeof AuthenticatedSavedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/api/analyze': typeof ApiAnalyzeRoute
+  '/api/aac-generate-image': typeof ApiAacGenerateImageRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/case/$id': typeof AuthenticatedCaseIdRouteWithChildren
   '/clinical-tools/voice-analysis': typeof AuthenticatedClinicalToolsVoiceAnalysisRoute
+  '/clinical-tools/aac': typeof AuthenticatedClinicalToolsAacRoute
   '/legal/account-deletion': typeof AuthenticatedLegalAccountDeletionRoute
   '/legal/disclaimer': typeof AuthenticatedLegalDisclaimerRoute
   '/legal/privacy': typeof AuthenticatedLegalPrivacyRoute
@@ -344,10 +361,12 @@ export interface FileRoutesById {
   '/_authenticated/saved-reports': typeof AuthenticatedSavedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/api/analyze': typeof ApiAnalyzeRoute
+  '/api/aac-generate-image': typeof ApiAacGenerateImageRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/case/$id': typeof AuthenticatedCaseIdRouteWithChildren
   '/_authenticated/clinical-tools/voice-analysis': typeof AuthenticatedClinicalToolsVoiceAnalysisRoute
+  '/_authenticated/clinical-tools/aac': typeof AuthenticatedClinicalToolsAacRoute
   '/_authenticated/legal/account-deletion': typeof AuthenticatedLegalAccountDeletionRoute
   '/_authenticated/legal/disclaimer': typeof AuthenticatedLegalDisclaimerRoute
   '/_authenticated/legal/privacy': typeof AuthenticatedLegalPrivacyRoute
@@ -384,10 +403,12 @@ export interface FileRouteTypes {
     | '/saved-reports'
     | '/settings'
     | '/api/analyze'
+    | '/api/aac-generate-image'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/case/$id'
     | '/clinical-tools/voice-analysis'
+    | '/clinical-tools/aac'
     | '/legal/account-deletion'
     | '/legal/disclaimer'
     | '/legal/privacy'
@@ -421,10 +442,12 @@ export interface FileRouteTypes {
     | '/saved-reports'
     | '/settings'
     | '/api/analyze'
+    | '/api/aac-generate-image'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/case/$id'
     | '/clinical-tools/voice-analysis'
+    | '/clinical-tools/aac'
     | '/legal/account-deletion'
     | '/legal/disclaimer'
     | '/legal/privacy'
@@ -460,10 +483,12 @@ export interface FileRouteTypes {
     | '/_authenticated/saved-reports'
     | '/_authenticated/settings'
     | '/api/analyze'
+    | '/api/aac-generate-image'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/case/$id'
     | '/_authenticated/clinical-tools/voice-analysis'
+    | '/_authenticated/clinical-tools/aac'
     | '/_authenticated/legal/account-deletion'
     | '/_authenticated/legal/disclaimer'
     | '/_authenticated/legal/privacy'
@@ -490,6 +515,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAnalyzeRoute: typeof ApiAnalyzeRoute
+  ApiAacGenerateImageRoute: typeof ApiAacGenerateImageRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiAccountDeleteRoute: typeof ApiAccountDeleteRoute
@@ -616,6 +642,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/aac-generate-image': {
+      id: '/api/aac-generate-image'
+      path: '/api/aac-generate-image'
+      fullPath: '/api/aac-generate-image'
+      preLoaderRoute: typeof ApiAacGenerateImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/analyze': {
       id: '/api/analyze'
       path: '/api/analyze'
@@ -649,6 +682,13 @@ declare module '@tanstack/react-router' {
       path: '/clinical-tools'
       fullPath: '/clinical-tools/'
       preLoaderRoute: typeof AuthenticatedClinicalToolsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/clinical-tools/aac': {
+      id: '/_authenticated/clinical-tools/aac'
+      path: '/clinical-tools/aac'
+      fullPath: '/clinical-tools/aac'
+      preLoaderRoute: typeof AuthenticatedClinicalToolsAacRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/clinical-tools/voice-analysis': {
@@ -808,6 +848,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedCaseIdRoute: typeof AuthenticatedCaseIdRouteWithChildren
   AuthenticatedClinicalToolsVoiceAnalysisRoute: typeof AuthenticatedClinicalToolsVoiceAnalysisRoute
+  AuthenticatedClinicalToolsAacRoute: typeof AuthenticatedClinicalToolsAacRoute
   AuthenticatedLegalAccountDeletionRoute: typeof AuthenticatedLegalAccountDeletionRoute
   AuthenticatedLegalDisclaimerRoute: typeof AuthenticatedLegalDisclaimerRoute
   AuthenticatedLegalPrivacyRoute: typeof AuthenticatedLegalPrivacyRoute
@@ -829,6 +870,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCaseIdRoute: AuthenticatedCaseIdRouteWithChildren,
   AuthenticatedClinicalToolsVoiceAnalysisRoute:
     AuthenticatedClinicalToolsVoiceAnalysisRoute,
+  AuthenticatedClinicalToolsAacRoute: AuthenticatedClinicalToolsAacRoute,
   AuthenticatedLegalAccountDeletionRoute:
     AuthenticatedLegalAccountDeletionRoute,
   AuthenticatedLegalDisclaimerRoute: AuthenticatedLegalDisclaimerRoute,
@@ -850,6 +892,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAnalyzeRoute: ApiAnalyzeRoute,
+  ApiAacGenerateImageRoute: ApiAacGenerateImageRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiAccountDeleteRoute: ApiAccountDeleteRoute,
